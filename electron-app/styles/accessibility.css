@@ -136,6 +136,7 @@ h1, h2, h3 {
 /* ---------------------------------------------------------------------------
    High contrast mode (toggled via .high-contrast on <html>)
    --------------------------------------------------------------------------- */
+html.high-contrast,
 .high-contrast {
   --color-bg:       #000000;
   --color-surface:  #1a1a1a;
