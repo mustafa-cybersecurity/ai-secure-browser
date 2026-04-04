@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-text-size="large">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src *;">
+  <title>AI Secure Browser</title>
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/accessibility.css">
+  <link rel="stylesheet" href="styles/alerts.css">
+</head>
+<body>
+
+<!-- =========================================================================
+     APP SHELL
+     ========================================================================= -->
+<div id="app" role="application" aria-label="AI Secure Browser">
+
+  <!-- =======================================================================
+       TOOLBAR
+       ======================================================================= -->
+  <header class="toolbar" role="toolbar" aria-label="Browser controls">
+
+    <!-- Navigation buttons -->
+    <button id="btn-back"
+            class="nav-btn"
+            title="Go back"
+            aria-label="Go back"
+            data-i18n-aria="back"
+            disabled>◀</button>
+
+    <button id="btn-forward"
+            class="nav-btn"
+            title="Go forward"
+            aria-label="Go forward"
+            data-i18n-aria="forward"
+            disabled>▶</button>
+
+    <button id="btn-refresh"
+            class="nav-btn"
+            title="Refresh page"
+            aria-label="Refresh page"
+            data-i18n-aria="refresh">↺</button>
+
+    <button id="btn-home"
+            class="nav-btn"
+            title="Go home"
+            aria-label="Go home"
+            data-i18n-aria="home">🏠</button>
+
+    <!-- Address bar -->
+    <div class="address-bar-wrapper" role="search">
+      <span id="address-status"
+            class="address-status address-status-unknown"
+            aria-hidden="true">
+        <span class="lock-icon"></span>
+      </span>
+      <label for="address-input" class="sr-only">Web address</label>
+      <input id="address-input"
+             type="text"
+             class="address-bar status-unknown"
+             placeholder="Type a web address or search here…"
+             data-i18n="addressPlaceholder"
+             autocomplete="off"
+             spellcheck="false"
+             aria-label="Address bar"
+             role="combobox"
+             aria-expanded="false"
+             aria-autocomplete="none">
+    </div>
+
+    <!-- Safety badge -->
+    <button id="safety-badge"
+            class="safety-badge safety-unknown"
+            aria-live="polite"
+            aria-label="Safety status: Checking"
+            title="Click for details">❓ Checking…</button>
+
+    <!-- Language toggle -->
+    <button id="btn-language"
+            class="btn-secondary"
+            title="Switch language"
+            aria-label="Switch to Arabic">عربي</button>
+
+    <!-- Settings -->
+    <button id="btn-settings"
+            class="nav-btn"
+            title="Settings"
+            aria-label="Open settings"
+            data-i18n-aria="settings">⚙</button>
+
+  </header>
+
+  <!-- Safety details panel (hidden, opens on badge click) -->
+  <div id="safety-details"
+       class="safety-details"
+       role="region"
+       aria-label="Safety details"
+       hidden></div>
+
+  <!-- Suspicious site banner -->
+  <div id="suspicious-banner"
+       class="alert-banner alert-suspicious suspicious-banner"
+       role="alert"
+       aria-live="assertive"
+       hidden>
+    <span>⚠️</span>
+    <span class="suspicious-banner-msg" data-i18n="warnSuspicious">
+      Be careful — this website looks suspicious. Do not enter personal information.
+    </span>
+  </div>
+
+  <!-- =======================================================================
+       TAB BAR
+       ======================================================================= -->
+  <div id="tab-bar"
+       class="tab-bar"
+       role="tablist"
+       aria-label="Browser tabs">
+    <button id="btn-new-tab"
+            class="btn-new-tab"
+            title="Open new tab"
+            aria-label="Open new tab">＋</button>
+  </div>
+
+  <!-- =======================================================================
+       MAIN CONTENT AREA
+       ======================================================================= -->
+  <main id="content-area" class="content-area" role="main">
+
+    <!-- Browsing webview -->
+    <webview id="main-webview"
+             src="about:blank"
+             allowpopups="false"
+             partition="persist:secure"
+             webpreferences="contextIsolation=yes, nodeIntegration=no, sandbox=yes"
+             aria-label="Browser content">
+    </webview>
+
+    <!-- Right sidebar (tips panel) -->
+    <aside id="sidebar-tips"
+           class="sidebar"
+           role="complementary"
+           aria-label="Security tips panel">
+
+      <div class="sidebar-header">
+        <span data-i18n="tipsPanelTitle">💡 Safety Tips</span>
+        <button id="btn-sidebar-toggle"
+                class="sidebar-toggle"
+                title="Collapse sidebar"
+                aria-label="Collapse tips sidebar"
+                aria-expanded="true">✕</button>
+      </div>
+
+      <div class="sidebar-body">
+        <div class="sidebar-tip-icon">💡</div>
+        <div class="sidebar-tip-title" aria-live="polite">Safety Tip</div>
+        <div class="sidebar-tip-content" aria-live="polite">
+          Welcome! Stay safe online. Tips will appear here as you browse.
+        </div>
+
+        <!-- Tips history -->
+        <section class="tip-history-section" aria-labelledby="tip-history-label">
+          <h3 id="tip-history-label"
+              class="tip-history-title"
+              data-i18n="tipsHistoryTitle">Tips You've Seen</h3>
+          <ul class="tip-history-list" aria-label="Previous tips"></ul>
+        </section>
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- =======================================================================
+       STATUS BAR
+       ======================================================================= -->
+  <footer class="status-bar" role="contentinfo" aria-label="Browser status">
+    <span id="status-safety-text"
+          class="status-bar-safety status-bar-safe"
+          aria-live="polite"
+          data-i18n="statusBarSafe">You are browsing safely</span>
+    <span id="status-tips-count">
+      <span data-i18n="statusBarTips">Tips shown today:</span>
+      <strong id="tips-today-count">0</strong>
+    </span>
+  </footer>
+
+</div><!-- /#app -->
+
+<!-- ===========================================================================
+     FULL-SCREEN WARNING OVERLAY (dangerous sites)
+     =========================================================================== -->
+<div id="warning-overlay"
+     class="warning-overlay"
+     role="alertdialog"
+     aria-modal="true"
+     aria-labelledby="warning-title"
+     aria-describedby="warning-subtitle"
+     hidden>
+
+  <div class="warning-overlay-content">
+    <span class="warning-icon" aria-hidden="true">🚨</span>
+    <h1 id="warning-title" class="warning-title" data-i18n="warningTitle">
+      ⚠️ This Website May Be Dangerous
+    </h1>
+    <p id="warning-subtitle" class="warning-subtitle" data-i18n="warningSubtitle">
+      We detected that this website might be trying to steal your personal
+      information or harm your device.
+    </p>
+
+    <div class="warning-site">
+      <strong data-i18n="warningSiteLabel">Website:</strong>
+      <span id="warning-url" style="word-break:break-all;"></span>
+    </div>
+
+    <p class="warning-reasons-title" data-i18n="warningReasonsTitle">
+      Why we blocked it:
+    </p>
+    <ul id="warning-reasons" class="warning-reasons" aria-label="Reasons this site was blocked"></ul>
+
+    <div class="warning-actions">
+      <button id="warning-go-back"
+              class="btn-warning-back"
+              data-i18n="warningGoBack"
+              autofocus>◀ Go Back to Safety</button>
+
+      <button id="warning-proceed"
+              class="btn-warning-proceed"
+              data-i18n="warningProceed">I understand the risk — continue anyway</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===========================================================================
+     SETTINGS MODAL
+     =========================================================================== -->
+<div id="settings-modal"
+     class="modal-backdrop"
+     role="dialog"
+     aria-modal="true"
+     aria-labelledby="settings-modal-title"
+     hidden>
+
+  <div class="modal-dialog">
+    <h2 id="settings-modal-title" class="modal-title" data-i18n="settingsTitle">⚙ Settings</h2>
+
+    <!-- Language -->
+    <div class="form-group">
+      <label class="form-label" for="setting-language" data-i18n="settingsLanguage">Language</label>
+      <select id="setting-language" class="form-control" aria-label="Select language">
+        <option value="en">English</option>
+        <option value="ar">العربية</option>
+      </select>
+    </div>
+
+    <!-- Text size -->
+    <div class="form-group">
+      <label class="form-label" for="setting-text-size" data-i18n="settingsTextSize">Text Size</label>
+      <select id="setting-text-size" class="form-control" aria-label="Select text size">
+        <option value="normal" data-i18n="settingsTextSmall">Normal</option>
+        <option value="large"  data-i18n="settingsTextLarge" selected>Large</option>
+        <option value="x-large" data-i18n="settingsTextXL">Extra Large</option>
+      </select>
+    </div>
+
+    <!-- Home URL -->
+    <div class="form-group">
+      <label class="form-label" for="setting-home-url" data-i18n="settingsHomeUrl">Home Page</label>
+      <input id="setting-home-url"
+             type="url"
+             class="form-control"
+             placeholder="https://www.google.com"
+             aria-label="Home page URL">
+    </div>
+
+    <!-- Checkboxes -->
+    <div class="form-group">
+      <label class="form-check" for="setting-show-tips">
+        <input id="setting-show-tips" type="checkbox" class="form-check-input" checked>
+        <span class="form-check-label" data-i18n="settingsShowTips">
+          Show security tips while browsing
+        </span>
+      </label>
+
+      <label class="form-check" for="setting-block-dangerous">
+        <input id="setting-block-dangerous" type="checkbox" class="form-check-input" checked>
+        <span class="form-check-label" data-i18n="settingsBlockDangerous">
+          Block dangerous websites automatically
+        </span>
+      </label>
+
+      <label class="form-check" for="setting-warn-suspicious">
+        <input id="setting-warn-suspicious" type="checkbox" class="form-check-input" checked>
+        <span class="form-check-label" data-i18n="settingsWarnSuspicious">
+          Warn me about suspicious websites
+        </span>
+      </label>
+
+      <label class="form-check" for="setting-high-contrast">
+        <input id="setting-high-contrast" type="checkbox" class="form-check-input">
+        <span class="form-check-label" data-i18n="settingsHighContrast">
+          High contrast mode
+        </span>
+      </label>
+    </div>
+
+    <!-- Password strength tool -->
+    <div class="form-group">
+      <label class="form-label" for="password-check-input" data-i18n="passwordCheckerLabel">
+        Enter a password to check its strength:
+      </label>
+      <input id="password-check-input"
+             type="password"
+             class="form-control"
+             autocomplete="new-password"
+             aria-label="Password to check">
+    </div>
+
+    <div id="password-popup" class="password-popup" hidden>
+      <strong class="pw-strength-label">—</strong>
+      <div class="pw-strength-bar" role="progressbar" aria-label="Password strength">
+        <div class="pw-strength-bar-fill pw-score-0" style="width: 0%"></div>
+      </div>
+      <ul class="pw-feedback" aria-label="Password feedback"></ul>
+    </div>
+
+    <div class="modal-actions">
+      <button id="settings-cancel"
+              class="btn-outline"
+              data-i18n="settingsCancel">Cancel</button>
+      <button id="settings-save"
+              class="btn-primary"
+              data-i18n="settingsSave">Save Settings</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===========================================================================
+     TIP NOTIFICATION (slides in from right)
+     =========================================================================== -->
+<div id="tip-notification"
+     class="tip-notification tip-hidden"
+     role="status"
+     aria-live="polite"
+     aria-label="Security tip">
+
+  <div class="tip-notification-header">
+    <div style="display:flex;align-items:center;gap:8px;">
+      <span class="tip-icon" aria-hidden="true">💡</span>
+      <span class="tip-label">Security Tip</span>
+    </div>
+    <button class="tip-dismiss-btn" aria-label="Dismiss tip">✕</button>
+  </div>
+
+  <div class="tip-title"></div>
+  <div class="tip-content"></div>
+</div>
+
+<!-- ===========================================================================
+     INLINE SCRIPTS
+     =========================================================================== -->
+<script type="module">
+  // Import the main controller (it imports all other modules)
+  import browserController from './src/ui/browser-window.js';
+  import tabManager from './src/ui/tab-manager.js';
+  import i18n from './src/i18n/i18n.js';
+  import config from './src/utils/config.js';
+
+  // Initialise the application once the DOM is ready
+  document.addEventListener('DOMContentLoaded', async () => {
+    await browserController.init();
+
+    // Sidebar toggle
+    const sidebarEl  = document.getElementById('sidebar-tips');
+    const toggleBtn  = document.getElementById('btn-sidebar-toggle');
+    if (sidebarEl && toggleBtn) {
+      toggleBtn.addEventListener('click', () => {
+        const collapsed = sidebarEl.classList.toggle('sidebar-collapsed');
+        toggleBtn.setAttribute('aria-expanded', String(!collapsed));
+        toggleBtn.textContent = collapsed ? '◁' : '✕';
+      });
+    }
+
+    // New-tab button
+    const newTabBtn = document.getElementById('btn-new-tab');
+    if (newTabBtn) {
+      newTabBtn.addEventListener('click', () => {
+        tabManager.addTab(config.get('homeUrl'), 'New Tab');
+        browserController.navigate(config.get('homeUrl'));
+      });
+    }
+
+    // Keyboard shortcut: Alt+D — focus address bar
+    document.addEventListener('keydown', (e) => {
+      if (e.altKey && e.key === 'd') {
+        e.preventDefault();
+        document.getElementById('address-input')?.focus();
+      }
+    });
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "en": {
+    "phishing_tip_1": "Never click on links in unexpected emails asking you to 'verify' or 'update' your account.",
+    "phishing_tip_2": "Banks and official organizations never ask for your password by email.",
+    "phishing_tip_3": "Look for the padlock symbol (🔒) in the address bar before entering any personal information.",
+    "password_tip_1": "Use a different password for each important website.",
+    "password_tip_2": "A strong password has at least 8 characters with letters, numbers, and symbols.",
+    "scam_tip_1": "If an offer seems too good to be true, it probably is.",
+    "malware_tip_1": "Only download software from official websites or trusted app stores.",
+    "general_tip_1": "Keep your browser and computer software up to date to stay protected."
+  },
+  "ar": {
+    "phishing_tip_1": "لا تنقر أبداً على الروابط في رسائل البريد الإلكتروني غير المتوقعة التي تطلب منك 'التحقق' أو 'تحديث' حسابك.",
+    "phishing_tip_2": "البنوك والمنظمات الرسمية لا تطلب أبداً كلمة مرورك عبر البريد الإلكتروني.",
+    "phishing_tip_3": "ابحث عن رمز القفل (🔒) في شريط العنوان قبل إدخال أي معلومات شخصية.",
+    "password_tip_1": "استخدم كلمة مرور مختلفة لكل موقع مهم.",
+    "password_tip_2": "كلمة المرور القوية تحتوي على 8 أحرف على الأقل مع أحرف وأرقام ورموز.",
+    "scam_tip_1": "إذا كان العرض يبدو جيداً جداً لدرجة يصعب تصديقها، فمن المرجح أنه كذلك.",
+    "malware_tip_1": "قم فقط بتنزيل البرامج من المواقع الرسمية أو متاجر التطبيقات الموثوقة.",
+    "general_tip_1": "حافظ على تحديث متصفحك وبرامج الكمبيوتر للبقاء محمياً."
+  }
+}

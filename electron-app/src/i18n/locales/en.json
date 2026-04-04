@@ -1,0 +1,62 @@
+{
+  "app": {
+    "title": "AI Secure Browser",
+    "subtitle": "Safe Browsing for Everyone"
+  },
+  "nav": {
+    "back": "Back",
+    "forward": "Forward",
+    "refresh": "Refresh",
+    "home": "Home",
+    "go": "Go"
+  },
+  "addressBar": {
+    "placeholder": "Enter website address or search...",
+    "secure": "Secure connection",
+    "insecure": "Not secure"
+  },
+  "safety": {
+    "safe": "Safe",
+    "suspicious": "Suspicious",
+    "dangerous": "Dangerous!",
+    "checking": "Checking...",
+    "unknown": "Unknown"
+  },
+  "warnings": {
+    "dangerous_title": "⛔ This website may be dangerous!",
+    "dangerous_body": "We have detected signs that this website could be harmful. It may try to steal your personal information or install harmful software on your computer.",
+    "suspicious_title": "⚠️ This website looks suspicious",
+    "suspicious_body": "Something about this website seems unusual. Please be careful and do not enter any personal information.",
+    "blocked_title": "🚫 Access Blocked for Your Safety",
+    "blocked_body": "This website has been blocked to protect you. If you believe this is a mistake, please contact your support person.",
+    "password_weak": "⚠️ Your password is too weak",
+    "password_medium": "Your password could be stronger",
+    "password_strong": "✅ Your password is strong",
+    "proceed_anyway": "I understand, proceed anyway",
+    "go_back_safety": "Take me back to safety"
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "Language",
+    "text_size": "Text Size",
+    "high_contrast": "High Contrast Mode",
+    "block_dangerous": "Block Dangerous Websites",
+    "warn_suspicious": "Warn About Suspicious Websites",
+    "show_tips": "Show Security Tips",
+    "tips_frequency": "Tips Frequency",
+    "home_url": "Home Page",
+    "save": "Save Settings",
+    "cancel": "Cancel"
+  },
+  "tips": {
+    "title": "Security Tip",
+    "dismiss": "Got it!",
+    "more_tips": "More Tips",
+    "tip_history": "Previous Tips"
+  },
+  "status": {
+    "loading": "Loading...",
+    "analyzing": "Analyzing website safety...",
+    "ready": "Ready"
+  }
+}
