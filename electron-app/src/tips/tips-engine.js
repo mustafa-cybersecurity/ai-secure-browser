@@ -122,7 +122,9 @@ class TipsEngine {
     this._tipHistory.push(tipId);
     this._lastShownAt = Date.now();
 
-    // Persist history (keep last 100 entries)
+    // Persist history (keep last 100 entries).
+    // Only tip IDs (e.g. "ph1", "pw2") are stored — these are public tip
+    // identifiers, not user-sensitive data.
     try {
       const toSave = this._tipHistory.slice(-100);
       localStorage.setItem('tipsEngineHistory', JSON.stringify(toSave));

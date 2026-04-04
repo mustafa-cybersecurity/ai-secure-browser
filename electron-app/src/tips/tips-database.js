@@ -219,6 +219,8 @@ const tipsDatabase = [
     id: 'lg5', category: 'login', icon: '✅',
     title: { en: 'Verify the Website Before Logging In', ar: 'تحقق من الموقع قبل تسجيل الدخول' },
     content: {
+      // Note: "bankofamerlca" (with 'l' replacing 'i') is an intentional
+      // typosquatting example used to educate users about fake lookalike domains.
       en: 'Before typing your username and password, make sure the web address is correct and there is a padlock. Look for your bank\'s name exactly as you know it. A small spelling difference (like "bankofamerlca" vs "bankofamerica") means it is a fake site.',
       ar: 'قبل كتابة اسم المستخدم وكلمة المرور، تأكد من صحة عنوان الموقع ووجود رمز القفل. ابحث عن اسم بنكك بالضبط كما تعرفه. أي فرق صغير في الهجاء مثل "bankofamerlca" بدلًا من "bankofamerica" يعني أنه موقع مزيف.',
     },

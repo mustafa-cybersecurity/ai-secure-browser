@@ -139,8 +139,9 @@ class ContentAnalyzer {
    */
   extractTextContent(html) {
     return html
-      .replace(/<script[\s\S]*?<\/script>/gi, ' ')
-      .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+      // Use \s* to tolerate whitespace inside closing tags (e.g. </script >)
+      .replace(/<script[\s\S]*?<\/\s*script\s*>/gi, ' ')
+      .replace(/<style[\s\S]*?<\/\s*style\s*>/gi, ' ')
       .replace(/<[^>]+>/g, ' ')
       .replace(/\s+/g, ' ')
       .toLowerCase()
