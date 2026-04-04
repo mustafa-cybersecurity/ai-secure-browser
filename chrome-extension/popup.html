@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Secure Browser</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <!-- ===================================================================
+       HEADER
+       =================================================================== -->
+  <header class="popup-header" id="popup-header">
+    <span class="header-icon" aria-hidden="true">🛡️</span>
+    <div class="header-text">
+      <h1 class="header-title" id="txt-header-title">AI Secure Browser</h1>
+      <p class="header-subtitle" id="txt-header-subtitle">Security Shield</p>
+    </div>
+    <button
+      class="lang-toggle"
+      id="lang-toggle-btn"
+      aria-label="Switch language to Arabic"
+      title="Switch language">
+      🌐 AR
+    </button>
+  </header>
+
+  <!-- ===================================================================
+       CURRENT SITE STATUS CARD
+       =================================================================== -->
+  <section class="status-card" id="status-card" aria-label="Current site safety status">
+    <div class="status-icon-wrap">
+      <span class="status-icon" id="status-icon" aria-hidden="true">🔍</span>
+    </div>
+    <div class="status-info">
+      <p class="status-label" id="txt-status-label">Checking...</p>
+      <p class="status-level" id="status-level-text">Analysing this website</p>
+    </div>
+  </section>
+
+  <!-- Current URL display -->
+  <div class="url-display" id="url-display-wrap">
+    <span class="url-label" id="txt-url-label">Website:</span>
+    <span class="url-value" id="current-url-display" title="">—</span>
+  </div>
+
+  <!-- ===================================================================
+       THREAT DETAILS (collapsible)
+       =================================================================== -->
+  <details class="details-section" id="threat-details-section">
+    <summary class="details-summary" id="txt-threat-summary">
+      <span id="txt-threat-summary-text">⚠️ Threat Details</span>
+      <span class="details-arrow" aria-hidden="true">▼</span>
+    </summary>
+    <div class="details-body" id="threat-reasons-list">
+      <p class="no-threats-msg" id="txt-no-threats">No threats detected on this page.</p>
+    </div>
+    <div class="threat-score-row">
+      <span id="txt-threat-score-label">Risk Score:</span>
+      <div class="threat-score-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="threat-score-bar" aria-valuenow="0">
+        <div class="threat-score-bar-fill" id="threat-score-fill"></div>
+      </div>
+      <span class="threat-score-value" id="threat-score-value">0 / 100</span>
+    </div>
+  </details>
+
+  <!-- ===================================================================
+       PASSWORD SAFETY SECTION
+       =================================================================== -->
+  <details class="details-section" id="password-section">
+    <summary class="details-summary">
+      <span id="txt-password-summary">🔑 Password Safety Check</span>
+      <span class="details-arrow" aria-hidden="true">▼</span>
+    </summary>
+    <div class="details-body">
+      <p id="txt-password-intro" class="section-intro">
+        Type a password below to check how strong it is. We do not save or send your password anywhere.
+      </p>
+      <label for="popup-password-input" id="txt-password-label" class="input-label">
+        Enter password to check:
+      </label>
+      <div class="password-input-wrap">
+        <input
+          type="password"
+          id="popup-password-input"
+          class="password-input"
+          autocomplete="new-password"
+          placeholder="Type a password…"
+          aria-describedby="password-feedback"
+        />
+        <button id="toggle-password-visibility" class="eye-btn" aria-label="Show password" title="Show / hide">👁️</button>
+      </div>
+      <div id="password-feedback" class="password-feedback" aria-live="polite">
+        <div class="pwd-bar-track">
+          <div class="pwd-bar-fill" id="pwd-bar-fill"></div>
+        </div>
+        <p class="pwd-strength-text" id="pwd-strength-text"></p>
+        <ul class="pwd-suggestions" id="pwd-suggestions"></ul>
+      </div>
+    </div>
+  </details>
+
+  <!-- ===================================================================
+       SECURITY TIPS
+       =================================================================== -->
+  <section class="tips-section" id="tips-section" aria-label="Security tips">
+    <h2 class="tips-heading" id="txt-tips-heading">💡 Security Tip</h2>
+    <blockquote class="tip-text" id="tip-text-display">
+      Loading tip…
+    </blockquote>
+    <div class="tips-controls">
+      <button class="tip-nav-btn" id="prev-tip-btn" aria-label="Previous tip">◀</button>
+      <span class="tip-counter" id="tip-counter">1 / 10</span>
+      <button class="tip-nav-btn" id="next-tip-btn" aria-label="Next tip">▶</button>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       ACTION BUTTONS
+       =================================================================== -->
+  <div class="action-row">
+    <button class="action-btn btn-reanalyze" id="reanalyze-btn">
+      🔄 <span id="txt-reanalyze">Re-check This Site</span>
+    </button>
+    <button class="action-btn btn-settings" id="settings-btn">
+      ⚙️ <span id="txt-settings">Settings</span>
+    </button>
+  </div>
+
+  <!-- ===================================================================
+       FOOTER
+       =================================================================== -->
+  <footer class="popup-footer">
+    <p id="txt-footer">AI Secure Browser v1.0.0 — Protecting you online</p>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
