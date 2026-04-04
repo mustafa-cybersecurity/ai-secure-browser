@@ -1,0 +1,315 @@
+/* =============================================================================
+   alerts.css — Alert, warning, and notification styles
+   ============================================================================= */
+
+/* ---------------------------------------------------------------------------
+   Shared alert base
+   --------------------------------------------------------------------------- */
+.alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: 8px;
+  font-size: var(--font-size-lg, 18px);
+  font-weight: 600;
+  line-height: 1.5;
+  border: 2px solid transparent;
+}
+
+.alert-icon { font-size: 24px; flex-shrink: 0; margin-top: 1px; }
+.alert-body { flex: 1; }
+.alert-title { font-size: var(--font-size-xl, 20px); font-weight: 700; margin-bottom: 4px; }
+.alert-message { font-weight: 400; }
+
+/* Variants */
+.alert-safe {
+  background: #d4edda;
+  border-color: #28a745;
+  color: #155724;
+}
+
+.alert-suspicious {
+  background: #fff3cd;
+  border-color: #ffc107;
+  color: #856404;
+}
+
+.alert-dangerous {
+  background: #f8d7da;
+  border-color: #dc3545;
+  color: #721c24;
+}
+
+/* ---------------------------------------------------------------------------
+   Alert banner (inline, below toolbar)
+   --------------------------------------------------------------------------- */
+.alert-banner {
+  padding: 10px 16px;
+  font-size: var(--font-size-lg, 18px);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  animation: slideDown 0.3s ease;
+}
+
+.alert-banner[hidden] { display: none; }
+
+@keyframes slideDown {
+  from { transform: translateY(-100%); opacity: 0; }
+  to   { transform: translateY(0);     opacity: 1; }
+}
+
+/* ---------------------------------------------------------------------------
+   Full-screen warning overlay — dangerous sites
+   --------------------------------------------------------------------------- */
+.warning-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(220, 53, 69, 0.96);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.2s ease;
+}
+
+.warning-overlay[hidden] { display: none; }
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.warning-overlay-content {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 40px;
+  width: min(600px, 92vw);
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 8px 40px rgba(0,0,0,.4);
+  text-align: center;
+  animation: scaleIn 0.25s ease;
+}
+
+@keyframes scaleIn {
+  from { transform: scale(0.85); opacity: 0; }
+  to   { transform: scale(1);    opacity: 1; }
+}
+
+.warning-icon {
+  font-size: 72px;
+  display: block;
+  margin-bottom: 16px;
+}
+
+.warning-title {
+  font-size: 26px;
+  font-weight: 700;
+  color: #721c24;
+  margin-bottom: 12px;
+  line-height: 1.3;
+}
+
+.warning-subtitle {
+  font-size: var(--font-size-lg, 18px);
+  color: #495057;
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+.warning-site {
+  background: #f8d7da;
+  border: 1px solid #f5c2c7;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: var(--font-size-base, 16px);
+  word-break: break-all;
+  margin-bottom: 16px;
+  text-align: left;
+}
+
+[dir="rtl"] .warning-site { text-align: right; }
+
+.warning-reasons-title {
+  font-size: var(--font-size-lg, 18px);
+  font-weight: 700;
+  margin-bottom: 8px;
+  text-align: left;
+}
+
+[dir="rtl"] .warning-reasons-title { text-align: right; }
+
+.warning-reasons {
+  background: #f8f9fa;
+  border-radius: 8px;
+  padding: 12px 20px;
+  text-align: left;
+  margin-bottom: 24px;
+  line-height: 1.7;
+  font-size: var(--font-size-base, 16px);
+}
+
+[dir="rtl"] .warning-reasons { text-align: right; padding: 12px 20px; }
+
+.warning-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+
+.btn-warning-back {
+  padding: 14px 32px;
+  font-size: var(--font-size-xl, 20px);
+  font-weight: 700;
+  background: #dc3545;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+  min-width: 220px;
+}
+
+.btn-warning-back:hover  { background: #bb2d3b; transform: scale(1.02); }
+.btn-warning-back:active { transform: scale(0.98); }
+
+.btn-warning-proceed {
+  background: none;
+  border: none;
+  font-size: var(--font-size-base, 16px);
+  color: #6c757d;
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 6px;
+}
+
+.btn-warning-proceed:hover { color: #495057; }
+
+/* ---------------------------------------------------------------------------
+   Tip notification (slides in from right)
+   --------------------------------------------------------------------------- */
+.tip-notification {
+  position: fixed;
+  bottom: 50px;
+  right: 20px;
+  width: 340px;
+  background: #ffffff;
+  border-left: 5px solid #0d6efd;
+  border-radius: 10px;
+  padding: 18px 20px;
+  box-shadow: 0 4px 20px rgba(0,0,0,.18);
+  z-index: 300;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+              opacity 0.3s ease;
+}
+
+[dir="rtl"] .tip-notification {
+  right: auto;
+  left: 20px;
+  border-left: none;
+  border-right: 5px solid #0d6efd;
+}
+
+.tip-notification.tip-hidden {
+  transform: translateX(120%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+[dir="rtl"] .tip-notification.tip-hidden {
+  transform: translateX(-120%);
+}
+
+.tip-notification.tip-visible {
+  transform: translateX(0);
+  opacity: 1;
+  pointer-events: all;
+}
+
+.tip-notification-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.tip-icon { font-size: 28px; }
+
+.tip-label {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #6c757d;
+  font-weight: 700;
+}
+
+.tip-dismiss-btn {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: #6c757d;
+  padding: 2px 6px;
+  border-radius: 4px;
+  line-height: 1;
+}
+
+.tip-dismiss-btn:hover { background: #f8f9fa; color: #212529; }
+
+.tip-title {
+  font-size: var(--font-size-lg, 18px);
+  font-weight: 700;
+  margin-bottom: 6px;
+  line-height: 1.4;
+}
+
+.tip-content {
+  font-size: var(--font-size-base, 16px);
+  color: #495057;
+  line-height: 1.6;
+}
+
+/* ---------------------------------------------------------------------------
+   Password strength indicator
+   --------------------------------------------------------------------------- */
+.password-strength-indicator {
+  margin-top: 8px;
+}
+
+.strength-label { font-size: var(--font-size-lg, 18px); font-weight: 700; }
+
+.strength-bar-track {
+  width: 100%;
+  height: 10px;
+  background: #e9ecef;
+  border-radius: 5px;
+  overflow: hidden;
+  margin: 8px 0 12px;
+}
+
+.strength-bar-fill {
+  height: 100%;
+  border-radius: 5px;
+  transition: width 0.4s ease, background-color 0.4s ease;
+}
+
+.strength-very-weak   .strength-bar-fill { width: 16%;  background: #dc3545; }
+.strength-weak        .strength-bar-fill { width: 32%;  background: #fd7e14; }
+.strength-fair        .strength-bar-fill { width: 50%;  background: #ffc107; }
+.strength-good        .strength-bar-fill { width: 75%;  background: #20c997; }
+.strength-strong      .strength-bar-fill { width: 90%;  background: #28a745; }
+.strength-very-strong .strength-bar-fill { width: 100%; background: #198754; }
+
+.strength-feedback {
+  padding-left: 18px;
+  font-size: var(--font-size-base, 16px);
+  line-height: 1.7;
+  color: #495057;
+}
+
+[dir="rtl"] .strength-feedback { padding-left: 0; padding-right: 18px; }

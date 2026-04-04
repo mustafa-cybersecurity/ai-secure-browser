@@ -1,0 +1,203 @@
+/* =============================================================================
+   accessibility.css — Enhanced accessibility styles for elderly users
+   ============================================================================= */
+
+/* ---------------------------------------------------------------------------
+   Minimum font sizes — override base if smaller values sneak in
+   --------------------------------------------------------------------------- */
+body, p, li, td, th, label, span, div {
+  font-size: max(var(--font-size-base, 16px), 16px);
+  line-height: 1.7;
+}
+
+h1 { font-size: max(var(--font-size-xxl, 24px), 24px); font-weight: 700; line-height: 1.3; }
+h2 { font-size: max(var(--font-size-xl,  20px), 20px); font-weight: 700; line-height: 1.4; }
+h3 { font-size: max(var(--font-size-lg,  18px), 18px); font-weight: 600; }
+
+/* ---------------------------------------------------------------------------
+   Focus indicators — clearly visible keyboard focus rings
+   --------------------------------------------------------------------------- */
+:focus-visible {
+  outline: 3px solid #0d6efd;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Keyboard users should see the ring; pointer users may not need it */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Extra-strong focus for important controls */
+.nav-btn:focus-visible,
+.safety-badge:focus-visible,
+.btn-primary:focus-visible,
+.btn-outline:focus-visible,
+.address-bar:focus-visible {
+  outline: 4px solid #0d6efd;
+  outline-offset: 4px;
+  box-shadow: 0 0 0 6px rgba(13, 110, 253, 0.25);
+}
+
+/* ---------------------------------------------------------------------------
+   Minimum touch / click target sizes (44 × 44 px)
+   --------------------------------------------------------------------------- */
+.nav-btn,
+.tab-close-btn,
+.btn-primary,
+.btn-outline,
+.btn-secondary,
+.safety-badge,
+.sidebar-toggle,
+.btn-new-tab,
+.tip-dismiss-btn {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+/* Form inputs */
+.form-control,
+.address-bar {
+  min-height: 44px;
+}
+
+input[type="checkbox"].form-check-input,
+input[type="radio"].form-check-input {
+  min-width: 22px;
+  min-height: 22px;
+}
+
+/* ---------------------------------------------------------------------------
+   Visual hierarchy helpers
+   --------------------------------------------------------------------------- */
+.text-bold   { font-weight: 700; }
+.text-large  { font-size: var(--font-size-lg); }
+.text-muted  { color: #6c757d; }
+
+/* Increased letter spacing for headings */
+h1, h2, h3 {
+  letter-spacing: 0.01em;
+}
+
+/* ---------------------------------------------------------------------------
+   Color-blind friendly alternatives
+   Keep colour as supplementary — always pair with text or icon.
+   --------------------------------------------------------------------------- */
+
+/* Pattern overlay on dangerous red to help red-green colour-blind users */
+.safety-dangerous::after,
+.alert-dangerous::after {
+  content: "⚠";
+  margin-left: 4px;
+  font-size: 0.9em;
+}
+
+[dir="rtl"] .safety-dangerous::after,
+[dir="rtl"] .alert-dangerous::after {
+  margin-left: 0;
+  margin-right: 4px;
+}
+
+/* Striped border on dangerous items */
+.safety-dangerous {
+  border-left: 4px solid var(--color-dangerous);
+}
+
+[dir="rtl"] .safety-dangerous {
+  border-left: none;
+  border-right: 4px solid var(--color-dangerous);
+}
+
+/* Border on suspicious items */
+.safety-suspicious {
+  border-left: 4px solid var(--color-suspicious);
+}
+
+[dir="rtl"] .safety-suspicious {
+  border-left: none;
+  border-right: 4px solid var(--color-suspicious);
+}
+
+/* ---------------------------------------------------------------------------
+   Screen reader only utility class
+   --------------------------------------------------------------------------- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------------------------------------------------------------------------
+   High contrast mode (toggled via .high-contrast on <html>)
+   --------------------------------------------------------------------------- */
+.high-contrast {
+  --color-bg:       #000000;
+  --color-surface:  #1a1a1a;
+  --color-text:     #ffffff;
+  --color-border:   #ffffff;
+  --color-primary:  #4da6ff;
+
+  --color-safe:        #00ff88;
+  --color-safe-light:  #003d1e;
+  --color-suspicious:  #ffee00;
+  --color-suspicious-light: #3d3800;
+  --color-dangerous:   #ff4444;
+  --color-dangerous-light: #3d0000;
+}
+
+.high-contrast .address-bar,
+.high-contrast .form-control {
+  background: #1a1a1a;
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+.high-contrast .nav-btn,
+.high-contrast .btn-secondary {
+  background: #2a2a2a;
+  color: #ffffff;
+  border-color: #888;
+}
+
+.high-contrast .nav-btn:hover:not(:disabled),
+.high-contrast .btn-secondary:hover {
+  background: #3a3a3a;
+}
+
+.high-contrast .tab-item        { background: #2a2a2a; color: #fff; }
+.high-contrast .tab-item:hover  { background: #3a3a3a; }
+.high-contrast .tab-item.tab-active { background: #1a1a1a; border-color: #ffffff; }
+
+.high-contrast .modal-dialog,
+.high-contrast .sidebar,
+.high-contrast .status-bar {
+  background: #1a1a1a;
+  color: #ffffff;
+}
+
+/* ---------------------------------------------------------------------------
+   Readable line lengths — prevent overly long lines
+   --------------------------------------------------------------------------- */
+.sidebar-tip-content,
+.safety-details,
+.modal-dialog p,
+.warning-body p {
+  max-width: 65ch;
+}
+
+/* ---------------------------------------------------------------------------
+   Reduced motion support
+   --------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
