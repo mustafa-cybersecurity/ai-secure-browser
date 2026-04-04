@@ -297,10 +297,10 @@
   // ---------------------------------------------------------------------------
 
   chrome.runtime.onMessage.addListener((message) => {
-    if (message.type !== 'ASBX_ANALYSIS_RESULT') return;
+    if (message.type !== 'ASBX_ANALYSIS_RESULT') return false;
 
     const { analysis } = message;
-    if (!analysis) return;
+    if (!analysis) return false;
 
     if (analysis.level === 'dangerous') {
       showAlertBanner(

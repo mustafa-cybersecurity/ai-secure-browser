@@ -294,7 +294,13 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 
   // Content script reporting page content for keyword scanning
   if (type === 'ASBX_PAGE_CONTENT') {
-    const { url, title, content, tabId } = message;
+    // Use sender.tab.id (authoritative) rather than trusting the message field.
+    const tabId = sender.tab && sender.tab.id;
+    const { url, title, content } = message;
+    if (!tabId) {
+      sendResponse({ success: false, error: 'Could not determine tab ID.' });
+      return true;
+    }
     try {
       const filterResult = keywordFilter.getFilterResult(url, title, content);
 
