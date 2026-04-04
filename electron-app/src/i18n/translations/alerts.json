@@ -1,0 +1,20 @@
+{
+  "en": {
+    "malicious_site": "This website has been identified as dangerous and has been blocked for your protection.",
+    "phishing_attempt": "This website may be trying to trick you into giving away your personal information.",
+    "suspicious_domain": "This website address looks similar to a well-known site but may be a fake copy.",
+    "weak_password": "Your password is easy to guess. Please use a mix of letters, numbers, and symbols.",
+    "unsecured_connection": "This website does not have a secure connection. Avoid entering personal information.",
+    "safe_site": "This website appears to be safe to use.",
+    "keyword_alert": "This page contains content that may not be safe."
+  },
+  "ar": {
+    "malicious_site": "تم تحديد هذا الموقع على أنه خطير وتم حظره لحمايتك.",
+    "phishing_attempt": "قد يحاول هذا الموقع خداعك لإعطاء معلوماتك الشخصية.",
+    "suspicious_domain": "يبدو عنوان هذا الموقع مشابهاً لموقع معروف ولكنه قد يكون نسخة مزيفة.",
+    "weak_password": "كلمة مرورك سهلة التخمين. يرجى استخدام مزيج من الحروف والأرقام والرموز.",
+    "unsecured_connection": "هذا الموقع ليس لديه اتصال آمن. تجنب إدخال المعلومات الشخصية.",
+    "safe_site": "يبدو هذا الموقع آمناً للاستخدام.",
+    "keyword_alert": "تحتوي هذه الصفحة على محتوى قد لا يكون آمناً."
+  }
+}

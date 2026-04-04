@@ -1,0 +1,28 @@
+{
+  "en": {
+    "app_name": "AI Secure Browser",
+    "tagline": "Safe Browsing for Everyone",
+    "address_placeholder": "Enter website address...",
+    "new_tab": "New Tab",
+    "close_tab": "Close Tab",
+    "settings": "Settings",
+    "language_en": "English",
+    "language_ar": "Arabic",
+    "security_tips": "Security Tips",
+    "history": "History",
+    "about": "About"
+  },
+  "ar": {
+    "app_name": "متصفح آمن بالذكاء الاصطناعي",
+    "tagline": "تصفح آمن للجميع",
+    "address_placeholder": "أدخل عنوان الموقع...",
+    "new_tab": "علامة تبويب جديدة",
+    "close_tab": "إغلاق علامة التبويب",
+    "settings": "الإعدادات",
+    "language_en": "الإنجليزية",
+    "language_ar": "العربية",
+    "security_tips": "نصائح الأمان",
+    "history": "السجل",
+    "about": "حول"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "ai-secure-browser-tests",
+  "version": "1.0.0",
+  "description": "Tests for AI Secure Browser",
+  "scripts": {
+    "test": "node run-tests.js"
+  }
+}
