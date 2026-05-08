@@ -1,0 +1,5 @@
+PyQt6==6.7.1
+requests==2.32.3
+Pillow==10.4.0
+mss==9.0.2
+openai==1.50.0
